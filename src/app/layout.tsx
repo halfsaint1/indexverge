@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Inter, Outfit } from "next/font/google";
+import Script from "next/script";
 import { MotionProvider } from "@/components/MotionProvider";
 import {
   CORE_KEYWORDS,
@@ -80,7 +81,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${newsreader.variable} ${inter.variable} ${outfit.variable} scroll-smooth antialiased`}
     >
+      <head>
+        <Script id="gtm-script" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-PPXBQ5ZL');`}
+        </Script>
+      </head>
       <body className="min-h-dvh bg-[#FFFFFF] font-sans text-[#0A0A0C]">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-PPXBQ5ZL"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
